@@ -17,7 +17,8 @@ export const connectDatabase = async (): Promise<void> => {
     });
   } catch (error) {
     console.error('❌ MongoDB connection failed:', error);
-    process.exit(1);
+    console.warn('⚠️  Server will continue without database connection');
+    console.warn('⚠️  Please install MongoDB or use MongoDB Atlas for full functionality');
   }
 };
 
