@@ -1,0 +1,30 @@
+{
+  "name": "connectverse",
+  "version": "1.0.0",
+  "description": "Platform for connecting clients with lawyers",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter=@connectverse/backend dev\" \"pnpm --filter=@connectverse/web dev\"",
+    "dev:backend": "pnpm --filter=@connectverse/backend dev",
+    "dev:web": "pnpm --filter=@connectverse/web dev",
+    "dev:mobile": "pnpm --filter=@connectverse/mobile dev",
+    "build": "pnpm -r build",
+    "build:backend": "pnpm --filter=@connectverse/backend build",
+    "build:web": "pnpm --filter=@connectverse/web build",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r exec rm -rf node_modules dist build && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.1"
+}
+
