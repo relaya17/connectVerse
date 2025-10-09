@@ -2,6 +2,39 @@
 
 > **מערכת מתקדמת המאפשרת ללקוחות למצוא עורכי דין לפי קריטריונים ולתקשר איתם באופן מאובטח**
 
+## 🚀 התחלה מהירה
+
+### הרצה מהירה (Windows)
+
+```bash
+# הרץ את הסקריפט המוכן
+.\start-dev.bat
+```
+
+**שים לב:** Backend מצריך MongoDB. ראה [MONGODB_SETUP.md](./MONGODB_SETUP.md) להוראות התקנה.
+
+### הרצה ידנית
+
+```bash
+# התקן dependencies
+pnpm install
+
+# הרץ Frontend + Backend
+pnpm dev
+
+# Frontend בלבד
+pnpm dev:web
+
+# Backend בלבד
+pnpm dev:backend
+```
+
+**פורטים:**
+- 🌐 Frontend: http://localhost:5173
+- 🔧 Backend: http://localhost:6000
+
+---
+
 ## 📋 תוכן עניינים
 
 - [סקירה כללית](#סקירה-כללית)
