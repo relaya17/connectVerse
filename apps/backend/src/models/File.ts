@@ -1,7 +1,16 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import type { File as IFile, FileAccess } from '@connectverse/shared';
+import mongoose, { Schema, Document, Types } from 'mongoose';
+import type { FileAccess } from '@connectverse/shared';
 
-export interface FileDocument extends Omit<IFile, '_id'>, Document {}
+export interface FileDocument extends Document {
+  ownerId: Types.ObjectId;
+  conversationId?: Types.ObjectId;
+  url: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: Date;
+  access: FileAccess;
+}
 
 const fileSchema = new Schema<FileDocument>(
   {

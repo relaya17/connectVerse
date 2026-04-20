@@ -27,21 +27,22 @@ export const register = async (req: AuthRequest, res: Response): Promise<void> =
     await user.save();
 
     // Generate tokens
-    const token = jwt.sign({ userId: user._id, role: user.role }, config.jwt.secret, {
-      expiresIn: config.jwt.expiresIn,
-    });
+    const token = jwt.sign(
+      { userId: user._id.toString(), role: user.role },
+      config.jwt.secret,
+      { expiresIn: config.jwt.expiresIn } as any
+    );
 
     const refreshToken = jwt.sign(
-      { userId: user._id, role: user.role },
+      { userId: user._id.toString(), role: user.role },
       config.jwt.refreshSecret,
-      {
-        expiresIn: config.jwt.refreshExpiresIn,
-      }
+      { expiresIn: config.jwt.refreshExpiresIn } as any
     );
 
     // Remove password from response
-    const userResponse = user.toObject();
-    delete (userResponse as any).passwordHash;
+    const userResponse: any = user.toObject();
+    delete userResponse.passwordHash;
+    userResponse._id = userResponse._id.toString();
 
     const response: AuthResponse = {
       user: userResponse,
@@ -75,21 +76,22 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
     }
 
     // Generate tokens
-    const token = jwt.sign({ userId: user._id, role: user.role }, config.jwt.secret, {
-      expiresIn: config.jwt.expiresIn,
-    });
+    const token = jwt.sign(
+      { userId: user._id.toString(), role: user.role },
+      config.jwt.secret,
+      { expiresIn: config.jwt.expiresIn } as any
+    );
 
     const refreshToken = jwt.sign(
-      { userId: user._id, role: user.role },
+      { userId: user._id.toString(), role: user.role },
       config.jwt.refreshSecret,
-      {
-        expiresIn: config.jwt.refreshExpiresIn,
-      }
+      { expiresIn: config.jwt.refreshExpiresIn } as any
     );
 
     // Remove password from response
-    const userResponse = user.toObject();
-    delete (userResponse as any).passwordHash;
+    const userResponse: any = user.toObject();
+    delete userResponse.passwordHash;
+    userResponse._id = userResponse._id.toString();
 
     const response: AuthResponse = {
       user: userResponse,
@@ -124,9 +126,7 @@ export const refreshToken = async (req: AuthRequest, res: Response): Promise<voi
     const newToken = jwt.sign(
       { userId: decoded.userId, role: decoded.role },
       config.jwt.secret,
-      {
-        expiresIn: config.jwt.expiresIn,
-      }
+      { expiresIn: config.jwt.expiresIn } as any
     );
 
     res.json({
@@ -156,4 +156,3 @@ export const getProfile = async (req: AuthRequest, res: Response): Promise<void>
     throw error;
   }
 };
-

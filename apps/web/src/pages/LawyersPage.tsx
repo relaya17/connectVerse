@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { Search, MapPin, Star } from 'lucide-react';
-import type { Lawyer } from '@connectverse/shared';
 
 export default function LawyersPage() {
   const [searchParams, setSearchParams] = useState({

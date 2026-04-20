@@ -1,7 +1,20 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import type { Message as IMessage, MessageType } from '@connectverse/shared';
+import mongoose, { Schema, Document, Types } from 'mongoose';
+import type { MessageType } from '@connectverse/shared';
 
-export interface MessageDocument extends Omit<IMessage, '_id'>, Document {}
+export interface MessageDocument extends Document {
+  conversationId: Types.ObjectId;
+  from: Types.ObjectId;
+  to: Types.ObjectId;
+  type: MessageType;
+  content?: string;
+  file?: {
+    url: string;
+    filename: string;
+    size: number;
+    mimeType: string;
+  };
+  read: boolean;
+}
 
 const messageSchema = new Schema<MessageDocument>(
   {

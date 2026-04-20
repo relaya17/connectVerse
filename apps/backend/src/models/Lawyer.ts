@@ -1,7 +1,19 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import type { Lawyer as ILawyer } from '@connectverse/shared';
+import mongoose, { Schema, Document, Types } from 'mongoose';
 
-export interface LawyerDocument extends Omit<ILawyer, '_id'>, Document {}
+export interface LawyerDocument extends Document {
+  userId: Types.ObjectId;
+  bio: string;
+  specialties: string[];
+  rates: {
+    hourly?: number;
+    consultation?: number;
+  };
+  availability?: Array<{ day: string; from: string; to: string }>;
+  regionsServed: string[];
+  rating?: number;
+  certifications?: string[];
+  documents?: Array<{ name: string; url: string; uploadedAt: Date }>;
+}
 
 const lawyerSchema = new Schema<LawyerDocument>(
   {

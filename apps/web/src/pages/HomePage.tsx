@@ -1,7 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Search, MessageSquare, Shield, Clock } from 'lucide-react';
+import { useAuthStore } from '../store/authStore';
 
 export default function HomePage() {
+  const { user } = useAuthStore();
+
+  // If user is logged in, redirect to appropriate page
+  if (user) {
+    return <Navigate to={user.role === 'lawyer' ? '/dashboard' : '/lawyers'} replace />;
+  }
+
   return (
     <div>
       {/* Hero Section */}
@@ -12,11 +20,11 @@ export default function HomePage() {
             פלטפורמה מתקדמת להתאמה בין לקוחות לעורכי דין בהתאם לתחום ההתמחות, מחיר ואזור
           </p>
           <div className="flex gap-4 justify-center">
-            <Link to="/lawyers" className="btn bg-white text-primary-600 hover:bg-gray-100">
-              חפש עורך דין
+            <Link to="/login" className="btn bg-white text-primary-600 hover:bg-gray-100">
+              התחבר
             </Link>
             <Link to="/register" className="btn btn-outline border-white text-white hover:bg-white/10">
-              הירשם כעורך דין
+              הירשם
             </Link>
           </div>
         </div>
@@ -77,9 +85,14 @@ export default function HomePage() {
           <p className="text-xl text-gray-600 mb-8">
             הצטרף אלינו היום ומצא את עורך הדין המושלם עבורך
           </p>
-          <Link to="/register" className="btn btn-primary text-lg">
-            הרשם עכשיו בחינם
-          </Link>
+          <div className="flex gap-4 justify-center">
+            <Link to="/login" className="btn btn-primary text-lg">
+              התחבר עכשיו
+            </Link>
+            <Link to="/register" className="btn btn-secondary text-lg">
+              הירשם בחינם
+            </Link>
+          </div>
         </div>
       </section>
     </div>

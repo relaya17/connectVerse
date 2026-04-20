@@ -1,8 +1,22 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, Types } from 'mongoose';
 import bcrypt from 'bcryptjs';
-import type { User as IUser, UserRole } from '@connectverse/shared';
+import type { UserRole, Location } from '@connectverse/shared';
 
-export interface UserDocument extends Omit<IUser, '_id'>, Document {
+export interface UserDocument extends Document {
+  _id: Types.ObjectId;
+  email: string;
+  role: UserRole;
+  name: string;
+  avatarUrl?: string;
+  phone?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  verified: boolean;
+  language?: string;
+  location?: Location;
+  preferences?: {
+    notifications: boolean;
+  };
   passwordHash: string;
   comparePassword(candidatePassword: string): Promise<boolean>;
 }
